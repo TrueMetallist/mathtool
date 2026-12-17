@@ -1,10 +1,11 @@
-import numpy as np
+import numpy as np 
 import math
+from calc import reader
 
 
 
 def inp(filename):
-    num = np.loadtxt(filename , dtype=int)
+    num = reader.readfil(filename)
     num1 = np.array(num)
     squar = [x ** 2 for x in num]
     print('Количество: ', (len(num)))

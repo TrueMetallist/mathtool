@@ -15,7 +15,7 @@ def terms(tip, term):
                 res += slug[n]
             print('S = 1/3', res)
             print('Слагаемых: ', int(term))
-            print('Сумма ряда: ', round(S, 5))
+            print('Сумма ряда: ', round(S, 10))
 
     elif tip == 'sqplus':
                 S = 0.5
@@ -31,9 +31,8 @@ def terms(tip, term):
                     res += slug[n]
                 print('S = 1/(1^2+1)', res)
                 print('Слагаемых: ', int(term))
-                print('Сумма ряда: ', round(S, 5))
+                print('Сумма ряда: ', round(S, 10))
     trm = int(term)
-    return res, trm, S
 
 def epsil(tip, eps):
     slug = []
@@ -54,7 +53,7 @@ def epsil(tip, eps):
                     res += slug[n]
                 print('S = 1/3', res)
                 print('Слагаемых: ', len(slug)+1)
-                print('Сумма ряда: ', round(S, 5))
+                print('Сумма ряда: ', round(S, 10))
 
     elif tip == 'sqplus':
                 i = 2
@@ -78,6 +77,5 @@ def epsil(tip, eps):
                     res += slug[n]
                 print('S = 1/(1^2+1)', res)
                 print('Слагаемых: ', len(slug)+1)
-                print('Сумма ряда: ', round(S, 5))
+                print('Сумма ряда: ', round(S, 10))
     slg = len(slug)
-    return res, slg, S

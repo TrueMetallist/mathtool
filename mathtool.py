@@ -59,7 +59,7 @@ def main():
     # --- Подкоманда sort ---
     sort_parser = subparsers.add_parser('sort', help='Сортировка массива')
     sort_parser.add_argument('-m', '--method', required=True, choices=['bubble', 'selection', 'insertion', 'counting', 'quick', 'merge', 'heap'], help='Метод сортировки')
-    sort_parser.add_argument('--order', required=False, default='asc', choices=['asc', 'desc'], help='По возрастанию или по убыванию')
+    sort_parser.add_argument('--order', required=False, default=True, help='По возрастанию или по убыванию')
     sort_parser.add_argument('-i', '--input_', dest='input_', required=False, type=str, help='Файл с исходным массивом')
     sort_parser.add_argument('-o2', '--output2', required=False, type=str, help='Файл с отсортированным массивом')
 
@@ -181,7 +181,12 @@ def main():
                 args.input_ = arrays.notinp()
             else:
                 args.input_ = arrays.reading(args.input_)
-            sort.bubble(args.input_, args.order, args.output2)
+            res = sort.bubble(args.input_, args.order == 'asc')
+            if args.output2 is not None:
+                arrays.write_numbers(args.output2, res)
+            else:
+                for i in range(len(res)):
+                    print(res[i])
             print('Completed')
 
         elif args.method == 'selection':
@@ -189,7 +194,12 @@ def main():
                 args.input_ = arrays.notinp()
             else:
                 args.input_ = arrays.reading(args.input_)
-            sort.selection(args.input_, args.order, args.output2)
+            res = sort.selection(args.input_, args.order == 'asc')
+            if args.output2 is not None:
+                arrays.write_numbers(args.output2, res)
+            else:
+                for i in range(len(res)):
+                    print(res[i])
             print('Completed')
 
         elif args.method == 'insertion':
@@ -197,7 +207,12 @@ def main():
                 args.input_ = arrays.notinp()
             else:
                 args.input_ = arrays.reading(args.input_)
-            sort.insertion(args.input_, args.order, args.output2)
+            res = sort.insertion(args.input_, args.order == 'asc')
+            if args.output2 is not None:
+                arrays.write_numbers(args.output2, res)
+            else:
+                for i in range(len(res)):
+                    print(res[i])
             print('Completed')
 
         elif args.method == 'counting':
@@ -205,7 +220,12 @@ def main():
                 args.input_ = arrays.notinp()
             else:
                 args.input_ = arrays.reading(args.input_)
-            sort.counting(args.input_, args.order, args.output2)
+            res = sort.counting(args.input_, args.order == 'asc')
+            if args.output2 is not None:
+                arrays.write_numbers(args.output2, res)
+            else:
+                for i in range(len(res)):
+                    print(res[i])
             print('Completed')
 
         elif args.method == 'quick':
@@ -229,10 +249,8 @@ def main():
             if args.input_ is None:                                                                                 
                 args.input_ = arrays.notinp()                                                                     
             else:                                                                                                   
-                args.input_ = arrays.reading(args.input_)                                                         
-            start_time = time.perf_counter()                                                                        
-            sort.merge(args.input_, descending=(args.order == 'desc'))                                              
-            end_time = time.perf_counter()                                                                          
+                args.input_ = arrays.reading(args.input_)                                                                                                                              
+            sort.merge(args.input_, args.order == 'desc')                                                                                                                       
             if args.output2 is not None:                                                                            
                 with open(args.output2, 'w', encoding='utf-8') as f:                                               
                     f.write('\n'.join(str(v) for v in args.input_))                                                
@@ -240,7 +258,6 @@ def main():
             else:                                                                                                   
                 print('\n'.join(str(v) for v in args.input_))                                                       
             print('Массив отсортирован.')                                                                           
-            print(f"Время операции sort (merge): {end_time - start_time:.6f} с", file=sys.stderr)
 
         elif args.method == 'heap':                                                                                 
             if args.input_ is None:                                                                                 
@@ -265,7 +282,7 @@ def main():
         else:
             args.inp = arrays.reading(args.inp)
         res = arrays.search(args.inp, int(args.value))
-        if res != -1:
+        if res != None:
             print('Число найдено, индекс: ', res)
         else:
             print('Элемент не найден')

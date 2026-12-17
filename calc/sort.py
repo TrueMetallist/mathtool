@@ -1,70 +1,58 @@
+from calc import arrays
+import time
 
-def bubble(inp, ord, out):
+
+def bubble(inp, ord):
     for i in range(len(inp)-1):
         swapped = False
         for j in range(len(inp)-1-i):
-            if ord == 'asc':
+            if ord == False:
                 if inp[j]>inp[j+1]:
                     inp[j], inp[j+1] = inp[j+1], inp[j]
                     swapped = True
-            elif ord == 'desc':
+            else:
                 if inp[j]<inp[j+1]:
                     inp[j], inp[j+1] = inp[j+1], inp[j]
                     swapped = True
         if not swapped:
             break
-    if out is not None:
-        with open(out, 'w') as outp:
-            for t in range(len(inp)):
-                outp.write(str(inp[t]) + '\n')
-    else:
-        for i in range(len(inp)):
-            print(inp[i])
+    return inp
 
-def selection(inp, ord, out):
+
+def selection(inp, ord):
     n = len(inp)
     for i in range(n-1):
         minmaxInd = i
         for j in range(i+1, n):
-            if ord == 'asc':
-                if inp[j] < inp[minmaxInd]:
-                    minmaxInd = j
-            elif ord == 'desc':
+            if ord:
                 if inp[j] > inp[minmaxInd]:
+                    minmaxInd = j
+            else:
+                if inp[j] < inp[minmaxInd]:
                     minmaxInd = j
         if minmaxInd != i:
             inp[i], inp[minmaxInd] = inp[minmaxInd], inp[i]
-    if out is not None:
-        with open(out, 'w') as outp:
-            for t in range(len(inp)):
-                outp.write(str(inp[t]) + '\n')
-    else:
-        for i in range(len(inp)):
-            print(inp[i])
+    return inp
 
-def insertion(inp, ord, out):
+
+def insertion(inp, ord):
         n = len(inp)
         for i in range(n):
             key = inp[i]
             j = i-1
-            if ord == 'asc':
+            if ord == False:
                 while j >= 0 and inp[j] > key:
                     inp[j+1] = inp[j]
                     j -= 1
-            elif ord == 'desc':
+            else:
                 while j >= 0 and inp[j] < key:
                     inp[j+1] = inp[j]
                     j -= 1
             inp[j+1] = key
-        if out is not None:
-            with open(out, 'w') as outp:
-                    for t in range(len(inp)):
-                        outp.write(str(inp[t]) + '\n')
-        else:
-            for i in range(len(inp)):
-                print(inp[i])         
+        return inp      
 
-def counting(inp, ord, out):
+
+def counting(inp, ord):
 
     minV = min(inp)
     maxV = max(inp)
@@ -73,10 +61,10 @@ def counting(inp, ord, out):
     count = [0] * rang
     for i in inp:
         count[i-minV] += 1
-    if ord == 'asc':
+    if ord == False:
         for j in range(1, rang):
             count[j] += count[j-1]
-    elif ord == 'desc':
+    else:
             for j in range(rang-2, -1, -1):
                 count[j] += count[j + 1]
 
@@ -89,31 +77,24 @@ def counting(inp, ord, out):
 
     for i in range(len(inp)):
         inp[i] = outp[i]
-    with open(out, 'w') as outp:
-        for t in range(len(inp)):
-            outp.write(str(inp[t]) + '\n')
-
-# calc/sorting.py
+    return inp
+        
 
 def earlier(a, b, descending):
-    """a должно стоять раньше b в результате. Сравнение строгое:
-    равные значения не стоят раньше друг друга."""
     if descending:
         return a > b
     return a < b
 
 
-def quick(values, descending=False):
+def quick(values, descending=False):    
     if len(values) < 2:
         return
     _quick(values, 0, len(values) - 1, descending)
 
 
 def _quick(values, left, right, descending):
-    # меньшая часть — рекурсивно, большая — смена границ и повтор в цикле:
-    # глубина стека O(log n), RecursionError на 100 000 элементов не возникает
     while left < right:
-        pivot = values[(left + right) // 2]  # сохранённое значение, не индекс
+        pivot = values[(left + right) // 2]  
         i, j = left, right
         while i <= j:
             while i <= right and earlier(values[i], pivot, descending):
@@ -123,7 +104,7 @@ def _quick(values, left, right, descending):
             if i <= j:
                 values[i], values[j] = values[j], values[i]
                 i += 1
-                j -= 1  # после обмена оба индекса сдвигаются и при равных
+                j -= 1 
         if (j - left) <= (right - i):
             _quick(values, left, j, descending)
             left = i
@@ -132,10 +113,9 @@ def _quick(values, left, right, descending):
             right = j
 
 
-def merge(values, descending=False):
+def merge(values, ord):
     if len(values) > 1:
-        _merge_sort(values, 0, len(values) - 1, descending)
-
+        _merge_sort(values, 0, len(values) - 1, ord)
 
 def _merge_sort(values, left, right, descending):
     if left >= right:
@@ -150,17 +130,16 @@ def _merge(values, left, mid, right, descending):
     result = []
     i, j = left, mid + 1
     while i <= mid and j <= right:
-        # раньше(j, i): при равенстве условие ложно -> первым берётся левая половина
         if earlier(values[j], values[i], descending):
             result.append(values[j])
             j += 1
         else:
             result.append(values[i])
             i += 1
-    while i <= mid:        # остаток левой части (может быть пустым)
+    while i <= mid:        
         result.append(values[i])
         i += 1
-    while j <= right:      # остаток правой части
+    while j <= right:     
         result.append(values[j])
         j += 1
     values[left:right + 1] = result
@@ -168,9 +147,9 @@ def _merge(values, left, mid, right, descending):
 
 def heap(values, descending=False):
     n = len(values)
-    for i in range(n // 2 - 1, -1, -1):   # построение кучи; n - размер, не индекс
+    for i in range(n // 2 - 1, -1, -1):   
         _sift(values, i, n, descending)
-    for end in range(n - 1, 0, -1):       # конец больше не участвует в куче
+    for end in range(n - 1, 0, -1):     
         values[0], values[end] = values[end], values[0]
         _sift(values, 0, end, descending)
 
@@ -190,3 +169,6 @@ def _sift(values, i, size, descending):
 # Selection: 0.066974 сек.
 # Insertion: 0.050787 сек.
 # Counting: 0.001876 сек.
+# Quick: 0.001861 сек.
+# Merge: 0.002540 сек.
+# Heap: 0.003998 сек. 

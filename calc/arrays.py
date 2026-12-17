@@ -60,7 +60,7 @@ def search(inp, target):
         else:
             right = mid - 1
 
-    return -1
+    return None
 
 def shuffle(values, seed=None):
     # Перемешивание Фишера–Йетса на месте; j выбирается из 0..i включительно.

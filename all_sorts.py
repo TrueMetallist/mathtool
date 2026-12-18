@@ -2,6 +2,7 @@ import time
 import random
 from calc.sort import *
 
+random.seed(42)
 def generate(n):
     res = []
     for i in range(n):
@@ -14,7 +15,7 @@ def ti(m):
     t = time.perf_counter()
     m(b, True)
     t = time.perf_counter() - t
-    print(m, __name__, t)
+    print(t)
 
 ti(bubble)
 ti(insertion)

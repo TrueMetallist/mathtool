@@ -1,42 +1,41 @@
 import math
-import sys
+
 
 def Calc(a, b, c, con):
-    print('Уравнение: ', str(a), 'x^2 + ', str(b), 'x + ', str(c), ' = 0 ')
-    #3
-    if (a in con and b in con and c in con):
+    """
+    Решает уравнение a*x^2 + b*x + c = 0.
 
-        #4
-        D = (b ** 2) - (4 * a * c)
+    Возвращаемые значения:
+    - кортеж из двух чисел: два действительных корня (по возрастанию)
+    - кортеж из одного числа: один корень (D == 0 или линейное уравнение)
+    - None: нет действительных корней
+    - raises ValueError: выход за диапазон коэффициентов или вырожденный случай без неизвестного
+    """
+    if not (a in con and b in con and c in con):
+        raise ValueError('Выход за рамки диапазона')
 
-        if a == 0 and b == 0 and c == 0:
-            sys.stderr.write('Нет неизвестного')
-            sys.exit(1)
+    # Вырожденные случаи
+    if a == 0 and b == 0 and c == 0:
+        raise ValueError('Нет неизвестного')
 
-        elif a == 0:
-            print('Линейное уравнение')
-            if b == 0:
-                    sys.stderr.write('Нет неизвестного')
-                    sys.exit(1)
-            else:
-                print('x = ', c / b)
-                
-        elif a != 0:
-                    print('Дискриминант равен ', D)
-                    if b == 0:
-                        print('Неполное квадратное уравнение')
-                    
-                    if D > 0:
-                        x1 = (-b - math.sqrt(D)) / (2*a)
-                        x2 = (-b + math.sqrt(D)) / (2*a)
-                        print('x1 = ', '{:4.2f}'.format(x1), 'x2 = ', '{:4.2f}'.format(x2))
-                    
-                    elif D == 0:
-                        x1 = b /(2*a)
-                        print('x = ', '{:4.2f}'.format(x1))
-                    elif D < 0:
-                        print('Нет действительных корней')
-        sys.exit(0)
+    if a == 0:
+        # Линейное уравнение bx + c = 0
+        if b == 0:
+            raise ValueError('Нет неизвестного')
+        x = c / b
+        return (x,)
+
+    # Квадратное уравнение
+    D = b * b - 4 * a * c
+
+    if D > 0:
+        s = math.sqrt(D)
+        x1 = (-b - s) / (2 * a)
+        x2 = (-b + s) / (2 * a)
+        return x1, x2   # возвращаем по возрастанию
+    elif D == 0:
+        x = -b / (2 * a)
+        return (x,)
     else:
-        sys.stderr.write('Выход за рамки диапозона')
-        sys.exit(1)
+        # Нет действительных корней
+        return None

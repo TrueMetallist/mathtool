@@ -54,6 +54,8 @@ def insertion(inp, ord):
 
 def counting(inp, ord):
 
+    pas = 0
+
     minV = min(inp)
     maxV = max(inp)
     rang = maxV - minV + 1
@@ -61,6 +63,8 @@ def counting(inp, ord):
     count = [0] * rang
     for i in inp:
         count[i-minV] += 1
+        pas += 1
+
     if ord == False:
         for j in range(1, rang):
             count[j] += count[j-1]
@@ -74,10 +78,9 @@ def counting(inp, ord):
         index = i - minV
         outp[count[index]-1] = i
         count[index] -= 1
+        pas += 1
 
-    for i in range(len(inp)):
-        inp[i] = outp[i]
-    return inp
+    return outp
         
 
 def earlier(a, b, descending):
@@ -115,20 +118,26 @@ def _quick(values, left, right, descending):
 
 def merge(values, ord):
     if len(values) > 1:
-        _merge_sort(values, 0, len(values) - 1, ord)
+        swaps = _merge_sort(values, 0, len(values) - 1, ord)
+        return swaps
+    return 0
+
 
 def _merge_sort(values, left, right, descending):
     if left >= right:
-        return
-    mid = (left + right) // 2
-    _merge_sort(values, left, mid, descending)
-    _merge_sort(values, mid + 1, right, descending)
-    _merge(values, left, mid, right, descending)
+        return 0
+    mid = (left + right) // 2 
+    swapsL = _merge_sort(values, left, mid, descending)
+    swapsR = _merge_sort(values, mid + 1, right, descending)
+    swapsM = _merge(values, left, mid, right, descending)
+    return swapsL+swapsM+swapsR
 
 
 def _merge(values, left, mid, right, descending):
     result = []
     i, j = left, mid + 1
+    swaps = 0
+
     while i <= mid and j <= right:
         if earlier(values[j], values[i], descending):
             result.append(values[j])
@@ -136,13 +145,21 @@ def _merge(values, left, mid, right, descending):
         else:
             result.append(values[i])
             i += 1
+        swaps += 1
+
     while i <= mid:        
         result.append(values[i])
         i += 1
+        swaps += 1
+
     while j <= right:     
         result.append(values[j])
         j += 1
-    values[left:right + 1] = result
+        swaps += 1
+    for k in range(len(result)):
+        values[left:right + 1] = result
+        swaps += 1
+    return swaps
 
 
 def heap(values, descending=False):

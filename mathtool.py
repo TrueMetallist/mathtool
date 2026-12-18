@@ -100,7 +100,13 @@ def main():
             sys.stderr.write('Коэффициенты должны быть в диапазоне ', min(con), ' ; ', max(con))
             sys.exit(1)
         
-        equation.Calc(args.a, args.b, args.c, con)
+        res = equation.Calc(args.a, args.b, args.c, con)
+        if res == None:
+            sys.stderr.write('Нет действительных корней')
+        elif len(res) == 1:
+            print("x =",round(float(res[0]), 2))
+        elif len(res) == 2:
+            print('x1 =', round(res[0], 2), '; x2 =',round(res[1], 2))
 
     elif args.command == 'stats':
         if args.input:
@@ -250,14 +256,14 @@ def main():
                 args.input_ = arrays.notinp()                                                                     
             else:                                                                                                   
                 args.input_ = arrays.reading(args.input_)                                                                                                                              
-            sort.merge(args.input_, args.order == 'desc')                                                                                                                       
+            swaps = sort.merge(args.input_, args.order == 'desc')                                                                                                                       
             if args.output2 is not None:                                                                            
                 with open(args.output2, 'w', encoding='utf-8') as f:                                               
                     f.write('\n'.join(str(v) for v in args.input_))                                                
                 print(f"Записано элементов: {len(args.input_)} в файл {args.output2}")                             
             else:                                                                                                   
                 print('\n'.join(str(v) for v in args.input_))                                                       
-            print('Массив отсортирован.')                                                                           
+            print('Массив отсортирован. Обменов:', swaps)                                                                           
 
         elif args.method == 'heap':                                                                                 
             if args.input_ is None:                                                                                 
